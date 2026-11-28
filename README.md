@@ -1,14 +1,14 @@
-# StayProof website — stayproof.dmavens.com
+# HostProof website — hostproof.dmavens.com
 
-The public site of **StayProof**, the iOS app by **Dmavens LLC** (bundle id `com.dmavens.stayproof`): the marketing and support page, the privacy policy and the terms of use. It is a static site served by GitHub Pages from the public repo `Dmavens-LLC/stayproof-site`.
+The public site of **HostProof**, the iOS app by **Dmavens LLC** (bundle id `com.dmavens.stayproof`): the marketing and support page, the privacy policy and the terms of use. It is a static site served by GitHub Pages from the public repo `Dmavens-LLC/hostproof-site`.
 
 | File | URL | Used as |
 | --- | --- | --- |
-| `index.html` | https://stayproof.dmavens.com/ | App Store "Marketing URL" and "Support URL" (support is `#support`) |
-| `privacy.html` | https://stayproof.dmavens.com/privacy.html | App Store "Privacy Policy URL", `AppConfig.privacyPolicyURLString` |
-| `terms.html` | https://stayproof.dmavens.com/terms.html | `AppConfig.termsURLString`; link it in the App Store description as the supplement to Apple's Standard EULA |
+| `index.html` | https://hostproof.dmavens.com/ | App Store "Marketing URL" and "Support URL" (support is `#support`) |
+| `privacy.html` | https://hostproof.dmavens.com/privacy.html | App Store "Privacy Policy URL", `AppConfig.privacyPolicyURLString` |
+| `terms.html` | https://hostproof.dmavens.com/terms.html | `AppConfig.termsURLString`; link it in the App Store description as the supplement to Apple's Standard EULA |
 | `404.html` | any unknown path | GitHub Pages' not-found page (its links are root-absolute, `/…`, because it is served at any depth) |
-| `CNAME` | | the custom domain, `stayproof.dmavens.com` |
+| `CNAME` | | the custom domain, `hostproof.dmavens.com` |
 | `.nojekyll` | | serve the files as they are, without a Jekyll build |
 
 Support email: support@dmavens.com. Publisher: Dmavens LLC, 30 N Gould St Ste R, Sheridan, WY 82801, USA.
@@ -28,20 +28,20 @@ Support email: support@dmavens.com. Publisher: Dmavens LLC, 30 N Gould St Ste R,
 python3 check_site.py
 ```
 
-It fails on scripts or other active content, external resources, a missing CSP meta tag, a canonical URL off `stayproof.dmavens.com`, unbalanced tags, duplicate ids, broken internal links or `#anchors`, leftover placeholders or TODOs (other than the `TODO owner` comments, which it prints as notes), any trace of the previous publisher (its domain and the old sole-trader details, the latter checked by hash), and a missing or wrong `CNAME` / `.nojekyll`. Run it before every push.
+It fails on scripts or other active content, external resources, a missing CSP meta tag, a canonical URL off `hostproof.dmavens.com`, unbalanced tags, duplicate ids, broken internal links or `#anchors`, leftover placeholders or TODOs (other than the `TODO owner` comments, which it prints as notes), any trace of the previous publisher (its domain and the old sole-trader details, the latter checked by hash), and a missing or wrong `CNAME` / `.nojekyll`. Run it before every push.
 
 ## Deploy
 
-Pushing to `main` of `Dmavens-LLC/stayproof-site` deploys the site.
+Pushing to `main` of `Dmavens-LLC/hostproof-site` deploys the site.
 
 One-time setup:
 
-1. Create the public repo `Dmavens-LLC/stayproof-site` on GitHub, add it as `origin` and push `main`.
+1. Create the public repo `Dmavens-LLC/hostproof-site` on GitHub, add it as `origin` and push `main`.
 2. Repo **Settings › Pages**: Source "Deploy from a branch", branch `main`, folder `/ (root)`.
-3. Same page, **Custom domain**: `stayproof.dmavens.com` (the `CNAME` file already holds it). Optionally verify `dmavens.com` for the organisation (GitHub › organisation Settings › Pages › Verified domains) so nobody else can claim the subdomain.
-4. **GoDaddy DNS** for `dmavens.com`: add a record of type `CNAME`, name `stayproof`, value `dmavens-llc.github.io`, TTL default. Do not add A records for this subdomain.
+3. Same page, **Custom domain**: `hostproof.dmavens.com` (the `CNAME` file already holds it). Optionally verify `dmavens.com` for the organisation (GitHub › organisation Settings › Pages › Verified domains) so nobody else can claim the subdomain.
+4. **GoDaddy DNS** for `dmavens.com`: add a record of type `CNAME`, name `hostproof`, value `dmavens-llc.github.io`, TTL default. Do not add A records for this subdomain.
 5. Once GitHub shows the DNS check as successful and the certificate is issued (can take up to an hour or so), tick **Enforce HTTPS**.
-6. Open https://stayproof.dmavens.com/, `/privacy.html`, `/terms.html` and a made-up path (the 404 page) and check them in light and dark mode.
+6. Open https://hostproof.dmavens.com/, `/privacy.html`, `/terms.html` and a made-up path (the 404 page) and check them in light and dark mode.
 
 Afterwards a deploy is just `python3 check_site.py && git push`.
 

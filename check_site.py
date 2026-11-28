@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Checks the StayProof site (stayproof.dmavens.com, GitHub Pages) before it is pushed.
+"""Checks the HostProof site (hostproof.dmavens.com, GitHub Pages) before it is pushed.
 
 Usage: python3 check_site.py [site root, default: this script's folder]
 
 For every page: no scripts or other active content, no external requests
 (only plain <a href> links may leave the site; pictures only as data:image/
 URIs), the Content-Security-Policy meta tag GitHub Pages cannot send as a
-header, a canonical URL on https://stayproof.dmavens.com/, balanced tags,
+header, a canonical URL on https://hostproof.dmavens.com/, balanced tags,
 unique ids, every internal link and #anchor resolves to a file, no leftover
 [PLACEHOLDER] or TODO (except `<!-- TODO owner: ... -->` comments, which are
 listed as notes), and no trace of the previous publisher. Also checks the
@@ -24,7 +24,7 @@ VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
         "meta", "source", "track", "wbr"}
 # Elements whose end tag HTML lets you omit; not used on these pages anyway.
 OPTIONAL_END = {"p", "li", "dt", "dd", "tr", "td", "th", "option"}
-DOMAIN = "stayproof.dmavens.com"
+DOMAIN = "hostproof.dmavens.com"
 CSP = """<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">"""
 # The pages were first published on affsquad.com by another publisher.
 OLD_PUBLISHER = re.compile(r"affsquad|sole[- ]trader|CEIDG|NIP\b|UODO|/stayproof/", re.I)
@@ -135,11 +135,13 @@ def main(root: Path) -> int:
             line = text.count("\n", 0, m.start()) + 1
             notes.append(f"{where}:{line}: TODO owner:{' '.join(m.group(1).split())}")
         rest = OWNER_TODO.sub("", text)
+        # Inline pictures are base64: any short word can turn up in them by chance.
+        words = re.sub(r"data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+", "", rest)
         if "[PLACEHOLDER" in rest or "TODO" in rest:
             problems.append(f"{where}: leftover placeholder/TODO")
-        for m in OLD_PUBLISHER.finditer(rest.replace(f"https://{DOMAIN}/", "")):
+        for m in OLD_PUBLISHER.finditer(words.replace(f"https://{DOMAIN}/", "")):
             problems.append(f"{where}: trace of the previous publisher {m.group(0)!r}")
-        for token in set(re.findall(r"[\w-]+", rest.lower())):
+        for token in set(re.findall(r"[\w-]+", words.lower())):
             if hashlib.sha256(token.encode()).hexdigest()[:16] in OLD_DETAIL_HASHES:
                 problems.append(f"{where}: an old personal detail is back ({token!r})")
         if CSP not in text:
