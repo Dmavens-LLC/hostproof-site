@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Politique de confidentialité de HostProof</title>
+<meta name="description" content="HostProof conserve vos états des lieux, vos photos et vos réservations sur votre iPhone, et ne les sauvegarde dans votre propre iCloud que si vous l’activez. Pas de compte, aucun serveur à nous, aucun outil d’analyse, aucune publicité. Ce que l’app traite, avec qui elle communique, et vos droits.">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://hostproof.dmavens.com/fr/privacy.html">
+<link rel="alternate" hreflang="en" href="https://hostproof.dmavens.com/privacy.html">
+<link rel="alternate" hreflang="es" href="https://hostproof.dmavens.com/es/privacy.html">
+<link rel="alternate" hreflang="pl" href="https://hostproof.dmavens.com/pl/privacy.html">
+<link rel="alternate" hreflang="pt-BR" href="https://hostproof.dmavens.com/pt-br/privacy.html">
+<link rel="alternate" hreflang="uk" href="https://hostproof.dmavens.com/uk/privacy.html">
+<link rel="alternate" hreflang="ru" href="https://hostproof.dmavens.com/ru/privacy.html">
+<link rel="alternate" hreflang="it" href="https://hostproof.dmavens.com/it/privacy.html">
+<link rel="alternate" hreflang="de" href="https://hostproof.dmavens.com/de/privacy.html">
+<link rel="alternate" hreflang="fr" href="https://hostproof.dmavens.com/fr/privacy.html">
+<link rel="alternate" hreflang="ar" href="https://hostproof.dmavens.com/ar/privacy.html">
+<link rel="alternate" hreflang="x-default" href="https://hostproof.dmavens.com/privacy.html">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%230B6E6E'/%3E%3Cpath%20d='M8%2015.5L16%208.5L24%2015.5V24H8Z'%20fill='none'%20stroke='%23fff'%20stroke-width='2.2'%20stroke-linejoin='round'/%3E%3Cpath%20d='M12.5%2018.2L15%2020.6L19.8%2015.6'%20fill='none'%20stroke='%23fff'%20stroke-width='2.2'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #1d2330;
+    --muted: #525b6b;
+    --accent: #0b6e6e;
+    --rule: #d9dde4;
+    --panel: #eef4f3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151b;
+      --fg: #e7eaf0;
+      --muted: #a9b1bf;
+      --accent: #3fb8af;
+      --rule: #2d3440;
+      --panel: #1a2224;
+    }
+  }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  main, header, footer { max-width: 42rem; margin: 0 auto; padding: 0 1rem; }
+  header { padding-top: 2.5rem; }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 0.5rem; }
+  h2 { font-size: 1.35rem; line-height: 1.3; margin: 2.25rem 0 0.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  h3 { font-size: 1.1rem; margin: 1.5rem 0 0.25rem; }
+  p, ul { margin: 0 0 1rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: var(--accent); text-underline-offset: 0.15em; }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  .meta { color: var(--muted); margin: 0; }
+  .summary { background: var(--panel); border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  .summary h2 { border-top: 0; margin-top: 0; padding-top: 0; }
+  .summary ul { margin-bottom: 0; }
+  .toc { margin: 1.5rem 0 0; }
+  .toc h2 { font-size: 1rem; color: var(--muted); margin: 0 0 0.5rem; padding-top: 0; border-top: 0; }
+  .toc ol { columns: 2; column-gap: 2.5rem; margin: 0; padding-inline-start: 1.75rem; font-size: 0.95rem; }
+  .toc li { margin-bottom: 0.3rem; break-inside: avoid; }
+  @media (max-width: 30rem) { .toc ol { columns: 1; } }
+  header nav { margin: 1rem 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: none; }
+  footer { color: var(--muted); padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
+  footer p { margin: 0 0 0.5rem; }
+  .langs { margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; font-size: 0.95rem; }
+  .langs a[aria-current="true"] { color: var(--fg); font-weight: 600; text-decoration: none; }
+  .translation-note { margin-top: 0.75rem; font-size: 0.95rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Politique de confidentialité de HostProof</h1>
+  <p class="meta">Dernière mise à jour : 29 novembre 2026</p>
+  <p class="meta translation-note">Ceci est une traduction. En cas de divergence avec la <a href="../privacy.html" hreflang="en">version anglaise</a>, la version anglaise prévaut, sauf disposition contraire de la loi.</p>
+  <nav aria-label="Site"><a href="../">HostProof</a> <a href="../#support">Assistance</a> <a href="privacy.html" aria-current="page">Politique de confidentialité</a> <a href="terms.html">Conditions d’utilisation</a></nav>
+  <nav class="langs" aria-label="Languages"><a href="../privacy.html" lang="en" hreflang="en">English</a> <a href="../es/privacy.html" lang="es" hreflang="es">Español</a> <a href="../pl/privacy.html" lang="pl" hreflang="pl">Polski</a> <a href="../pt-br/privacy.html" lang="pt-BR" hreflang="pt-BR">Português (Brasil)</a> <a href="../uk/privacy.html" lang="uk" hreflang="uk">Українська</a> <a href="../ru/privacy.html" lang="ru" hreflang="ru">Русский</a> <a href="../it/privacy.html" lang="it" hreflang="it">Italiano</a> <a href="../de/privacy.html" lang="de" hreflang="de">Deutsch</a> <a href="../fr/privacy.html" lang="fr" hreflang="fr" aria-current="true">Français</a> <a href="../ar/privacy.html" lang="ar" hreflang="ar">العربية</a></nav>
+</header>
+
+<main>
+  <p>La présente politique explique quelles informations l’application HostProof pour iPhone (« HostProof », « l’app ») traite, pourquoi, qui les reçoit, combien de temps elles sont conservées et quels sont vos choix et vos droits. Elle s’applique à l’app et aux pages de ce site qui la concernent.</p>
+
+  <section class="summary" aria-labelledby="summary-heading">
+    <h2 id="summary-heading">En bref</h2>
+    <ul>
+      <li>Il n’y a pas de comptes et nous n’exploitons aucun serveur. Vos logements, réservations, états des lieux, photos, problèmes et dossiers de réclamation sont stockés <strong>sur votre iPhone</strong>. Si vous activez la sauvegarde iCloud, une copie est également placée dans <strong>votre propre iCloud</strong>. Nous ne les recevons jamais.</li>
+      <li>L’app ne contient <strong>aucun outil d’analyse, aucune publicité et aucun suivi</strong>, ni aucun logiciel tiers qui collecte des données. Elle ne demande jamais à vous suivre.</li>
+      <li>L’app ne se connecte à Internet que pour récupérer les calendriers des liens que vous ajoutez (directement auprès d’Airbnb, de Vrbo, de Booking.com ou de toute autre adresse que vous avez saisie), pour les abonnements via l’App Store d’Apple et, si vous l’utilisez, pour sauvegarder dans votre propre iCloud et restaurer depuis celui-ci.</li>
+      <li>Votre position, si vous en autorisez l’accès, est inscrite dans vos propres fichiers photo à titre de preuve et enregistrée avec la photo. L’app ne l’envoie ni à nous ni à qui que ce soit d’autre : elle ne quitte votre iPhone que dans les fichiers que vous partagez ou dans vos sauvegardes.</li>
+      <li>Des fichiers ne quittent votre iPhone que lorsque vous les partagez vous-même (un dossier de réclamation, un pack logement ou un pack état des lieux, ou une exportation de toutes vos données) ou lorsque vous utilisez la sauvegarde iCloud, qui les copie dans votre propre iCloud.</li>
+      <li>Les seules informations personnelles que nous, Dmavens LLC, recevons sont celles que vous nous envoyez par e-mail.</li>
+      <li>Nous ne vendons pas vos informations personnelles et nous ne les partageons pas.</li>
+    </ul>
+  </section>
+
+  <nav class="toc" aria-labelledby="toc-heading">
+    <h2 id="toc-heading">Sommaire</h2>
+    <ol>
+      <li><a href="#controller">Qui est responsable</a></li>
+      <li><a href="#on-device">Informations stockées sur votre appareil</a></li>
+      <li><a href="#permissions">Appareil photo, photos, localisation et notifications</a></li>
+      <li><a href="#calendars">Liens de calendrier</a></li>
+      <li><a href="#purchases">Abonnements (Apple)</a></li>
+      <li><a href="#sharing">Fichiers que vous partagez</a></li>
+      <li><a href="#others">Informations sur les voyageurs et d’autres personnes</a></li>
+      <li><a href="#apple-analytics">Rapports de plantage et statistiques de l’App Store (Apple)</a></li>
+      <li><a href="#support">Lorsque vous nous contactez</a></li>
+      <li><a href="#website">Ce site web</a></li>
+      <li><a href="#security">Sécurité et sauvegardes</a></li>
+      <li><a href="#recipients">Destinataires et transferts internationaux</a></li>
+      <li><a href="#rights">Vos droits dans l’UE et au Royaume-Uni</a></li>
+      <li><a href="#us-rights">Vos droits aux États-Unis</a></li>
+      <li><a href="#retention">Conservation et suppression</a></li>
+      <li><a href="#children">Enfants</a></li>
+      <li><a href="#changes">Modifications de cette politique</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="controller">1. Qui est responsable</h2>
+  <p>HostProof est développée et publiée par Dmavens LLC, 30 N Gould St Ste R, Sheridan, WY 82801, États-Unis (« nous »). Pour les données à caractère personnel que nous recevons nous-mêmes, c’est-à-dire uniquement les e-mails que vous nous envoyez (section 9), Dmavens LLC est le responsable du traitement au sens du règlement général sur la protection des données de l’Union européenne (RGPD) et du RGPD britannique, et l’entreprise qui en est responsable au sens des lois des États américains sur la protection de la vie privée. Contact : <a href="mailto:support@dmavens.com">support@dmavens.com</a>.</p>
+  <p><strong>Représentant dans l’UE</strong> (article 27 du RGPD) : Illia Chukin, <a href="mailto:ic@dmavens.com">ic@dmavens.com</a>. Vous pouvez contacter notre représentant à notre place pour toute question concernant vos données à caractère personnel.</p>
+  <p>Tout ce que vous enregistrez dans l’app reste sous votre contrôle : sur votre appareil (section 2) et, si vous utilisez la sauvegarde iCloud, dans votre propre iCloud (section 11). Nous n’y avons pas accès ; nous ne le traitons donc ni en tant que responsable du traitement ni pour votre compte.</p>
+  <p><strong>Devez-vous fournir des données ?</strong> Non. L’app fonctionne sans que vous nous communiquiez quoi que ce soit. Apple doit traiter tout abonnement au moyen de votre compte Apple (section 5), et l’app a besoin d’accéder à l’appareil photo pour prendre les photos d’état des lieux (section 3).</p>
+
+  <h2 id="on-device">2. Informations stockées sur votre appareil</h2>
+  <p>HostProof enregistre les éléments suivants sur votre iPhone, dans l’espace de stockage propre à l’app. Rien de tout cela ne nous est envoyé :</p>
+  <ul>
+    <li><strong>Logements</strong> : nom, adresse (facultative), fuseau horaire, heures d’arrivée et de départ, délai de réclamation, devise, notes, pièces et liste des prises de vue de chaque pièce, ainsi que les images de référence reçues dans un pack logement.</li>
+    <li><strong>Liens de calendrier et réservations</strong> : les adresses de calendrier que vous ajoutez, la date de la dernière synchronisation de chacune et sa dernière erreur, ainsi que les séjours qu’elles contiennent (dates, plateforme, statut, ainsi que le titre et l’identifiant de chaque événement de calendrier). Lorsqu’un calendrier le fournit, un court libellé du voyageur, comme son prénom ou le code de confirmation d’une réservation, tel que la plateforme l’inscrit dans le calendrier. Les réservations que vous saisissez à la main, avec un libellé du voyageur facultatif que vous tapez.</li>
+    <li><strong>États des lieux</strong> : type, heures de début et de fin, nom de la personne qui réalise l’état des lieux, tel que vous le saisissez (facultatif), notes, ainsi que le modèle de l’appareil et la version de l’app utilisés, qui sont consignés dans le manifeste de l’archive de preuves du dossier de réclamation.</li>
+    <li><strong>Photos</strong> : les fichiers image originaux exactement tels que l’appareil photo ou la photothèque les ont fournis, une petite vignette distincte de chacun, et leurs métadonnées : heure de prise de vue et fuseau horaire, date et modèle d’appareil photo lus dans le fichier, dimensions en pixels, taille du fichier, le fait que la photo a été prise dans l’app, importée de votre photothèque ou reçue dans un pack état des lieux, et une empreinte SHA-256 du fichier. Pour une photo prise dans l’app avec l’accès à la localisation, ou pour une photo importée qui comporte déjà une position, le fichier original contient la position GPS, et l’app l’enregistre aussi avec la photo (section 3).</li>
+    <li><strong>Problèmes</strong> : titre, catégorie, détails, gravité, coût estimé et devise, ainsi que les photos qui y sont liées.</li>
+    <li><strong>Dossiers de réclamation</strong> : les rapports PDF et les archives de preuves que vous avez générés, conservés pour que vous puissiez les partager de nouveau.</li>
+    <li><strong>Réglages</strong> : le fait que vous utilisez l’app en tant qu’hôte ou en tant qu’agent d’entretien ou co-hôte, les délais de réclamation par défaut, la qualité des photos, « Enregistrer aussi dans Photos », le format de papier, le nom par défaut de la personne qui réalise l’état des lieux, les réglages des rappels, l’activation ou non de la sauvegarde iCloud et la date de sa dernière exécution, l’achèvement ou non de la configuration initiale, et l’état de l’abonnement confirmé en dernier par Apple (pour une utilisation hors ligne ; aucune information de paiement).</li>
+  </ul>
+  <p>Comme pour les autres données d’apps, iOS peut inclure ces informations dans vos propres sauvegardes iCloud ou sur ordinateur (section 11). Nous n’avons pas accès à ces sauvegardes.</p>
+
+  <h2 id="permissions">3. Appareil photo, photos, localisation et notifications</h2>
+  <p>iOS demande chaque autorisation séparément, et vous pouvez modifier votre réponse à tout moment dans l’app Réglages d’iOS › HostProof.</p>
+  <ul>
+    <li><strong>Appareil photo</strong> (nécessaire pour prendre les photos d’état des lieux) : utilisé uniquement tant que l’écran de prise de vue est ouvert. Les photos sont écrites dans l’espace de stockage de l’app, et non dans votre photothèque, sauf si vous activez « Enregistrer aussi dans Photos ».</li>
+    <li><strong>Photothèque</strong> : lorsque vous importez une photo dans un état des lieux en cours, le sélecteur de photos d’iOS ne donne à l’app que les photos que vous choisissez ; l’app ne peut pas voir le reste de votre photothèque. Si vous activez « Enregistrer aussi dans Photos » dans Réglages (désactivé par défaut), iOS demande l’autorisation d’<em>ajouter</em> des photos, et l’app enregistre dans votre photothèque une copie de chaque nouvelle photo que vous prenez dans l’app. Les photos de votre photothèque sont ensuite gérées par iOS et, si vous l’utilisez, par Photos iCloud.</li>
+    <li><strong>Localisation</strong> (facultative, uniquement pendant l’utilisation de l’app) : votre dernière position (datant de cinq minutes au plus) est inscrite dans le fichier photo et enregistrée avec la photo, car une position renforce la valeur probante d’une photo. L’app n’envoie votre position ni à nous ni à qui que ce soit d’autre : elle ne quitte votre iPhone que dans les fichiers que vous partagez (comme un dossier de réclamation, un pack état des lieux ou une exportation de toutes vos données) ou dans vos sauvegardes. Si vous refusez, les photos sont prises sans elle.</li>
+    <li><strong>Notifications</strong> (facultatives) : les rappels concernant les départs, les arrivées, les états des lieux non terminés et les dates limites de réclamation sont programmés localement sur votre iPhone. Aucun service de notifications push n’est utilisé et rien de ce qui les concerne ne quitte votre appareil.</li>
+  </ul>
+
+  <h2 id="calendars">4. Liens de calendrier</h2>
+  <p>Lorsque vous ajoutez un lien de calendrier, puis lorsque l’app le synchronise (au démarrage de l’app ou à son retour à l’écran, et de temps à autre en arrière-plan, lorsqu’iOS le permet, au plus une fois toutes les 30 minutes par lien ; ainsi que lorsque vous tirez pour actualiser ou touchez « Synchroniser »), l’app télécharge ce calendrier <strong>directement depuis l’adresse que vous avez saisie</strong>, par exemple chez Airbnb, Vrbo ou Booking.com. Comme toute requête web, cela communique à ce serveur votre adresse IP, l’heure et des détails techniques de la requête, tels que le nom de l’app et la version des composants réseau d’iOS. Ce serveur est exploité par la plateforme, selon sa propre politique de confidentialité ; nous n’intervenons pas et ne recevons rien.</p>
+  <p>Un lien de calendrier contient généralement une clé secrète qui donne accès au calendrier de votre annonce. L’app le conserve sur votre appareil ; il est également inclus dans votre sauvegarde iCloud, si vous l’utilisez, et dans le fichier créé par « Exporter toutes les données ». Toute personne à qui vous donnez le lien peut lire ce calendrier.</p>
+  <p>HostProof n’est ni affiliée à Airbnb, Vrbo, Booking.com ou à toute autre plateforme, ni approuvée ou sponsorisée par eux.</p>
+
+  <h2 id="purchases">5. Abonnements (Apple)</h2>
+  <p>HostProof Pro est vendu sous la forme d’un abonnement à renouvellement automatique via l’App Store d’Apple. Apple traite le paiement au moyen de votre compte Apple ; nous ne voyons jamais votre nom, votre compte Apple, votre carte de paiement ni vos informations de facturation. L’app demande à Apple quel abonnement est actif, si vous avez droit à l’essai gratuit et quand la période en cours se termine, et conserve cet état sur votre appareil afin de fonctionner aussi hors ligne. Apple nous fournit des rapports de ventes qui ne permettent pas de vous identifier. Apple traite ces informations conformément à l’<a href="https://www.apple.com/legal/privacy/">Engagement de confidentialité d’Apple</a>. <strong>Base juridique</strong> (UE/Royaume-Uni) : l’exécution du contrat d’achat (article 6, paragraphe 1, point b), du RGPD et du RGPD britannique).</p>
+
+  <h2 id="sharing">6. Fichiers que vous partagez</h2>
+  <p>L’app ne crée des fichiers que lorsque vous le demandez, et ouvre la feuille de partage d’iOS pour que vous choisissiez leur destination (par exemple Mail, Messages, AirDrop, Fichiers ou un formulaire de réclamation). Rien n’est envoyé tant que vous n’avez pas choisi de destination, et l’app ne sait pas où vous avez partagé les fichiers. Une fois le partage effectué, les conditions et la politique de confidentialité du destinataire s’appliquent.</p>
+  <ul>
+    <li><strong>Dossier de réclamation</strong> : un rapport PDF et une archive de preuves au format zip contenant les fichiers photo originaux et un manifeste. Ils contiennent le nom et l’adresse du logement, les dates du séjour et le libellé du voyageur (ou le titre de l’événement de calendrier), les heures des états des lieux, les noms des personnes qui les ont réalisés et les modèles d’appareils, vos problèmes et coûts, ainsi que les photos avec leurs métadonnées. Si vous choisissez de ne partager que les originaux, il n’y a pas de rapport PDF : vous obtenez les fichiers photo et le manifeste, qui indique le nombre de problèmes et leur coût total, mais ne les décrit pas.</li>
+    <li><strong>Pack logement et pack état des lieux</strong> (pour les agents d’entretien et les co-hôtes) : les deux contiennent le nom, l’adresse, le fuseau horaire, les heures d’arrivée et de départ, la devise, le délai de réclamation, les notes, les pièces et la liste des prises de vue du logement. Un pack logement y ajoute des images de référence. Un pack état des lieux y ajoute un état des lieux terminé avec ses photos originales et leurs métadonnées (y compris toute position GPS), les empreintes, les problèmes, les notes, les heures, le nom de la personne qui l’a réalisé, le modèle d’appareil et la version de l’app.</li>
+    <li><strong>Exporter toutes les données</strong> (Réglages) : un seul fichier zip avec toutes vos données, toutes les photos originales et tous les dossiers de réclamation que l’app détient.</li>
+  </ul>
+  <p><strong>Bon à savoir</strong> : les fichiers photo originaux conservent toutes leurs métadonnées, y compris toute position GPS (ajoutée si vous avez autorisé l’accès à la localisation, ou déjà présente dans une photo que vous avez importée). C’est ce qui en fait des preuves, mais cela révèle aussi où se trouve le logement. Ne les partagez qu’avec les personnes qui doivent les avoir.</p>
+
+  <h2 id="others">7. Informations sur les voyageurs et d’autres personnes</h2>
+  <p>Les réservations, les libellés des voyageurs et les photos d’état des lieux peuvent concerner d’autres personnes, comme vos voyageurs ou les personnes présentes dans votre logement ou à proximité. C’est vous qui décidez de ce que vous enregistrez et avec qui vous le partagez, et les lois sur la protection des données ou de la vie privée qui vous sont applicables en tant qu’hôte peuvent fixer des règles à ce sujet. En particulier, ne photographiez un logement que lorsqu’il n’est pas occupé, évitez de faire figurer sur les photos des personnes, des documents ou des effets personnels sans rapport avec leur objet, et ne conservez et ne partagez les preuves que le temps nécessaire à une réclamation et avec les seules personnes nécessaires à celle-ci. Nous ne recevons pas ces informations et ne pouvons pas les voir.</p>
+
+  <h2 id="apple-analytics">8. Rapports de plantage et statistiques de l’App Store (Apple)</h2>
+  <p>Si vous avez activé « Partager avec les développeurs d’apps » dans l’app Réglages d’iOS › Confidentialité et sécurité › Analyse et améliorations, Apple nous transmet des rapports de plantage et des statistiques d’utilisation concernant HostProof. Apple les prépare sans vous identifier. Ils contiennent des informations techniques telles que le modèle de l’appareil, la version d’iOS et l’endroit de l’app où un plantage s’est produit, jamais vos photos ni vos données. Nous ne les utilisons que pour corriger des problèmes. Vous pouvez désactiver cette option à tout moment au même endroit. Apple nous fournit aussi des statistiques agrégées de l’App Store (comme les téléchargements et les pays). Consultez la page d’Apple <a href="https://www.apple.com/legal/privacy/data/en/app-analytics/">Analyse d’apps et confidentialité</a>. <strong>Base juridique</strong> (UE/Royaume-Uni) : votre choix dans iOS, et notre intérêt légitime à assurer le bon fonctionnement de l’app (article 6, paragraphe 1, point f), du RGPD et du RGPD britannique).</p>
+
+  <h2 id="support">9. Lorsque vous nous contactez</h2>
+  <p>Si vous nous écrivez par e-mail, nous recevons votre adresse e-mail, votre message et tout ce que vous y joignez, et nous les utilisons uniquement pour vous répondre et pour traiter votre demande ou votre réclamation. Veuillez ne pas envoyer de photos ou de données concernant des voyageurs, sauf si nous en avons besoin pour résoudre un problème, et n’envoyez jamais de mots de passe ni d’informations de paiement. Les e-mails sont stockés chez notre fournisseur de messagerie, qui les traite pour notre compte. <strong>Base juridique</strong> (UE/Royaume-Uni) : répondre à votre demande et exécuter notre contrat avec vous (article 6, paragraphe 1, point b), du RGPD et du RGPD britannique), ainsi que notre intérêt légitime à répondre aux questions et à traiter les réclamations juridiques (article 6, paragraphe 1, point f)).</p>
+
+  <h2 id="website">10. Ce site web</h2>
+  <p>Ces pages n’utilisent ni cookies, ni outils d’analyse, ni scripts, ni contenus provenant d’autres sites web. Elles sont hébergées sur GitHub Pages par GitHub, Inc., qui traite votre adresse IP et les données techniques des requêtes (telles que la page demandée, l’heure et le type de navigateur) pour diffuser les pages et assurer leur sécurité, conformément à la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Déclaration générale de confidentialité de GitHub</a>. Nous ne recevons pas les journaux de visite. Comme rien sur ce site ne vous suit, un signal « Do Not Track » (ne pas me pister) ou Global Privacy Control émis par un navigateur n’a rien à désactiver ici.</p>
+
+  <h2 id="security">11. Sécurité et sauvegardes</h2>
+  <p>Vos données sont protégées par la sécurité propre à votre iPhone : le code, Face ID ou Touch ID, et le chiffrement qu’iOS applique aux données des apps. Toute personne capable de déverrouiller votre iPhone peut ouvrir l’app.</p>
+  <p>L’app n’ayant pas de serveurs, <strong>vos données n’existent que sur votre appareil et dans vos propres sauvegardes</strong>. Si votre iPhone est perdu ou réinitialisé et que vous n’avez pas de sauvegarde, nous ne pouvons pas les récupérer. La sauvegarde iCloud et les sauvegardes chiffrées sur ordinateur incluent les données de HostProof, sauf si vous désactivez la sauvegarde pour l’app ; avec la protection avancée des données d’Apple, votre sauvegarde iCloud est chiffrée de bout en bout. Utilisez de temps en temps Réglages › Exporter toutes les données et, pour les réclamations importantes, conservez aussi une copie du dossier de réclamation en dehors de l’app.</p>
+  <p><strong>Sauvegarde iCloud</strong> (facultative, désactivée tant que vous ne l’activez pas). Dans Réglages › Sauvegarde iCloud, « Sauvegarder maintenant » copie dans votre propre iCloud vos données, photos originales, dossiers de réclamation, images de référence et préférences, avec le nom de votre appareil et la version de l’app. Lorsque la sauvegarde automatique est activée, l’app le fait aussi lorsque vous la quittez et de temps à autre en arrière-plan. La sauvegarde n’apparaît pas dans l’app Fichiers. Nous n’y avons pas accès ; Apple la stocke dans votre compte iCloud conformément à l’<a href="https://www.apple.com/legal/privacy/">Engagement de confidentialité d’Apple</a>, et elle est décomptée de votre espace de stockage iCloud. Vous pouvez supprimer une sauvegarde dans l’app (Réglages › Restaurer depuis iCloud) ou dans les réglages de stockage iCloud.</p>
+
+  <h2 id="recipients">12. Destinataires et transferts internationaux</h2>
+  <p>L’app elle-même n’envoie des informations qu’à Apple (abonnements, section 5 ; si vous l’avez autorisé, rapports de plantage, section 8 ; et, si vous l’utilisez, la sauvegarde iCloud dans votre propre compte, section 11) et aux adresses de calendrier que vous avez saisies (section 4). Les e-mails que vous nous envoyez sont détenus par notre fournisseur de messagerie (section 9), et ce site web est hébergé par GitHub (section 10). Nous ne partageons d’informations avec personne d’autre et nous ne les vendons pas.</p>
+  <p>Dmavens LLC est établie aux États-Unis : si vous nous écrivez depuis un autre pays, votre e-mail est donc traité aux États-Unis. Apple et GitHub peuvent également traiter des informations aux États-Unis et dans d’autres pays. Lorsque le RGPD ou le RGPD britannique exige des garanties pour de tels transferts, nous nous appuyons sur le cadre de protection des données UE–États-Unis et son extension au Royaume-Uni lorsque le destinataire est certifié à ce titre, ou sur les clauses contractuelles types de la Commission européenne (avec l’avenant britannique) figurant dans les conditions de protection des données du destinataire.</p>
+
+  <h2 id="rights">13. Vos droits dans l’UE et au Royaume-Uni</h2>
+  <p>Si vous vous trouvez dans l’Espace économique européen, au Royaume-Uni ou en Suisse, vous avez le droit d’accéder aux données à caractère personnel que nous détenons à votre sujet, de les faire rectifier ou effacer, d’obtenir la limitation de leur traitement ou de vous y opposer (y compris au traitement fondé sur nos intérêts légitimes), le droit à la portabilité des données, et le droit de retirer votre consentement à tout moment sans que cela remette en cause ce qui a été fait auparavant. Aucune prise de décision automatisée ne produit d’effets juridiques à votre égard ni ne vous affecte de manière significative de façon similaire.</p>
+  <p>Les seules données à caractère personnel que nous détenons à votre sujet sont celles que vous nous avez envoyées par e-mail. Tout ce qui se trouve dans l’app est sur votre appareil (et dans votre sauvegarde iCloud, si vous l’utilisez), et non chez nous. Tant que l’app n’est pas verrouillée, vous pouvez y consulter ces données, les exporter (Réglages › Exporter toutes les données), et les modifier ou les supprimer vous-même, à ceci près que les photos et les problèmes d’un état des lieux terminé sont verrouillés et que les séjours issus d’un calendrier ne peuvent pas être modifiés ni supprimés un par un. Sans abonnement actif, les écrans destinés aux hôtes, y compris ceux qui permettent ces actions, sont verrouillés (la synchronisation des calendriers, les rappels et la sauvegarde automatique que vous avez configurés continuent de fonctionner) ; la suppression de l’app efface tout de même ce qu’elle a stocké sur votre appareil. Pour toute demande, contactez-nous à <a href="mailto:support@dmavens.com">support@dmavens.com</a> ; nous répondrons dans un délai d’un mois.</p>
+  <p>Vous avez le droit d’introduire une réclamation auprès d’une autorité de contrôle de la protection des données, en particulier dans le pays où vous vivez ou travaillez, ou dans celui où vous estimez que vos droits ont été violés. Au Royaume-Uni, il s’agit de l’Information Commissioner’s Office (<a href="https://ico.org.uk/">ico.org.uk</a>). Nous vous serions reconnaissants de nous donner d’abord l’occasion de répondre à votre préoccupation.</p>
+
+  <h2 id="us-rights">14. Vos droits aux États-Unis</h2>
+  <p>Selon l’État où vous vivez, les lois sur la protection de la vie privée (comme celles de la Californie, du Colorado, du Connecticut, de la Virginie et d’autres États) peuvent vous donner le droit de savoir quelles informations personnelles une entreprise a collectées à votre sujet, d’y accéder et d’en obtenir une copie, de les faire corriger ou supprimer, et de vous opposer à leur vente, à leur partage à des fins de publicité ciblée (publicité comportementale intercontextuelle) et à certaines formes de profilage.</p>
+  <ul>
+    <li>Au cours des 12 derniers mois, nous n’avons collecté que les identifiants et les messages que vous nous avez envoyés par e-mail (section 9), dans le but de vous répondre. Nous n’avons reçu aucune autre information personnelle de l’app ni de ce site web.</li>
+    <li>Nous ne vendons pas d’informations personnelles, nous ne les partageons pas à des fins de publicité ciblée, nous ne les utilisons pas à des fins de profilage et nous ne collectons pas d’informations personnelles sensibles dans le but de déduire des caractéristiques vous concernant. Il n’y a donc rien à quoi vous opposer.</li>
+    <li>Vous pouvez présenter une demande en écrivant à <a href="mailto:support@dmavens.com">support@dmavens.com</a>. Nous pouvons avoir besoin de vérifier qu’une demande émane bien de vous, par exemple en répondant à l’adresse e-mail concernée. Lorsque la loi le permet, un mandataire autorisé peut présenter une demande en votre nom, et si nous refusons une demande, vous pouvez contester ce refus en répondant à notre message.</li>
+    <li>Nous ne vous traiterons pas différemment parce que vous exercez vos droits.</li>
+  </ul>
+
+  <h2 id="retention">15. Conservation et suppression</h2>
+  <ul>
+    <li><strong>Sur votre appareil</strong> : jusqu’à ce que vous supprimiez les données. Dans l’app, vous pouvez supprimer un logement, une réservation que vous avez ajoutée à la main, un dossier de réclamation ou un état des lieux avec ses photos, et retirer en bloc les anciens états des lieux avec Réglages › « Supprimer les états des lieux de plus de… ». Les photos et les problèmes d’un état des lieux terminé sont verrouillés, afin qu’ils restent des preuves fiables, mais l’état des lieux entier peut être supprimé. Un dossier de réclamation d’un autre état des lieux dont le côté « avant » était un état des lieux depuis supprimé conserve des copies des photos de ce dernier jusqu’à ce que vous supprimiez ce dossier. La suppression de l’app efface tout ce qu’elle a stocké sur votre appareil (les copies que vous avez enregistrées dans Photos, exportées ou partagées restent là où vous les avez placées).</li>
+    <li><strong>Dans votre sauvegarde iCloud</strong> : jusqu’à ce que vous la supprimiez. La suppression de l’app ne supprime pas la sauvegarde. Ce que vous supprimez dans l’app est retiré de la sauvegarde la prochaine fois que cette installation de l’app effectue une sauvegarde. S’il ne reste aucun logement ni aucun état des lieux, la sauvegarde n’est pas modifiée, et les sauvegardes faites par une installation antérieure ou par un autre iPhone ne sont jamais mises à jour : supprimez ces sauvegardes dans Réglages › Restaurer depuis iCloud ou dans les réglages de stockage iCloud.</li>
+    <li><strong>Les e-mails que vous nous envoyez</strong> : aussi longtemps que nous en avons besoin pour traiter votre demande, puis jusqu’à trois ans afin de pouvoir répondre à des questions complémentaires et traiter d’éventuelles réclamations juridiques, sauf si la loi exige une durée plus longue.</li>
+    <li><strong>Apple et GitHub</strong> : selon leurs propres politiques, dont les liens figurent ci-dessus.</li>
+  </ul>
+
+  <h2 id="children">16. Enfants</h2>
+  <p>HostProof est un outil destiné aux personnes qui proposent des locations de courte durée ainsi qu’à leurs agents d’entretien et co-hôtes. Il ne s’adresse pas aux enfants, et nous ne collectons pas sciemment d’informations personnelles auprès d’enfants de moins de 13 ans (ou de moins de 16 ans dans l’UE et au Royaume-Uni). Si vous pensez qu’un enfant nous a envoyé des informations personnelles, veuillez nous contacter et nous les supprimerons.</p>
+
+  <h2 id="changes">17. Modifications de cette politique</h2>
+  <p>Si l’app commence à traiter les informations différemment, nous mettons à jour cette page et la date indiquée en haut avant la publication de la nouvelle version de l’app. Si un changement nécessite un jour votre consentement, l’app vous le demandera d’abord.</p>
+
+  <h2 id="contact">18. Contact</h2>
+  <p>Dmavens LLC<br>30 N Gould St Ste R<br>Sheridan, WY 82801<br>États-Unis<br>E-mail : <a href="mailto:support@dmavens.com">support@dmavens.com</a></p>
+  <p>Représentant dans l’UE (article 27 du RGPD) : Illia Chukin, <a href="mailto:ic@dmavens.com">ic@dmavens.com</a></p>
+</main>
+
+<footer>
+  <p><a href="../">HostProof</a> &middot; <a href="../#support">Assistance</a> &middot; <a href="privacy.html">Politique de confidentialité</a> &middot; <a href="terms.html">Conditions d’utilisation</a></p>
+  <p>HostProof par Dmavens LLC &middot; <a href="mailto:support@dmavens.com">support@dmavens.com</a></p>
+</footer>
+</body>
+</html>

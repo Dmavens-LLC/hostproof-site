@@ -7,6 +7,7 @@ The public site of **HostProof**, the iOS app by **Dmavens LLC** (bundle id `com
 | `index.html` | https://hostproof.dmavens.com/ | App Store "Marketing URL" and "Support URL" (support is `#support`) |
 | `privacy.html` | https://hostproof.dmavens.com/privacy.html | App Store "Privacy Policy URL", `AppConfig.privacyPolicyURLString` |
 | `terms.html` | https://hostproof.dmavens.com/terms.html | `AppConfig.termsURLString`; link it in the App Store description as the supplement to Apple's Standard EULA |
+| `<es, pl, pt-br, uk, ru, it, de, fr, ar>/privacy.html`, `terms.html` | the same pages under https://hostproof.dmavens.com/<folder>/ | the app opens them in its language (`AppConfig.legalPageFolders`); App Store "Privacy Policy URL" and description links of those languages |
 | `404.html` | any unknown path | GitHub Pages' not-found page (its links are root-absolute, `/…`, because it is served at any depth) |
 | `CNAME` | | the custom domain, `hostproof.dmavens.com` |
 | `.nojekyll` | | serve the files as they are, without a Jekyll build |
@@ -21,6 +22,18 @@ Support email: support@dmavens.com. Publisher: Dmavens LLC, 30 N Gould St Ste R,
 - **The legal pages describe the app as built** (SPEC.md sections 5 and 11 and STATUS.md of the app repo). Re-read them whenever the app starts handling data differently, and change the "Last updated" date.
 - **Open owner decisions** are HTML comments `<!-- TODO owner: … -->`; the checker lists them as `NOTE` lines.
 - The App Store button is a label ("Coming soon to the App Store") until the app has an App Store link; replace it with the link at launch.
+
+## Languages
+
+English is the authoritative text (terms section 18). `es`, `pl`, `pt-br`, `uk`, `ru`, `it`, `de`, `fr` and `ar` hold translations of `privacy.html` and `terms.html`; `index.html` and `404.html` are English only. After **any** change to an English legal page, change the same passages in all nine translations, then:
+
+```bash
+python3 check_translations.py es pl pt-br uk ru it de fr ar   # one folder at a time also works
+python3 build_languages.py                                    # <html lang dir>, canonical, hreflang, language links; safe to rerun
+python3 check_site.py
+```
+
+`check_translations.py` compares each translation with English: same elements, ids, links and numbers, the translation note with its link to the English page, no English paragraph left over. It cannot judge wording: have the language reviewed.
 
 ## Check
 
