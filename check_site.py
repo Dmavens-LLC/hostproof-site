@@ -3,7 +3,8 @@
 
 Usage: python3 check_site.py [site root, default: this script's folder]
 
-For every page: no scripts or other active content, no external requests
+For every page: no scripts or other active content (except the one inline script of
+the invitation view, see SCRIPT_PAGES), no external requests
 (only plain <a href> links may leave the site; pictures only as data:image/
 URIs), the Content-Security-Policy meta tag GitHub Pages cannot send as a
 header, a canonical URL on https://hostproof.dmavens.com/, balanced tags,
@@ -13,6 +14,7 @@ listed as notes), and no trace of the previous publisher. Also checks the
 CNAME and .nojekyll files.
 """
 
+import base64
 import hashlib
 import re
 import sys
@@ -32,6 +34,13 @@ OLD_PUBLISHER = re.compile(r"affsquad|sole[- ]trader|CEIDG|NIP\b|UODO|/stayproof
 # their lower-case tokens, so this public file does not repeat them.
 OLD_DETAIL_HASHES = {'3ff7402a9249b67a', '0692f1eb20cb2195', 'eb5566dfbe1dc834', 'db176617608bc3b4'}
 
+# The invitation view (links https://hostproof.dmavens.com/invite/<code>) needs to read the
+# address, so these two pages, and only these, may carry one inline <script> without
+# attributes. Their CSP adds script-src with that script's SHA-256 and nothing else, so the
+# browser runs no other script, and default-src 'none' still blocks every connection.
+SCRIPT_PAGES = {"404.html", "invite/index.html"}
+NETWORK_CALLS = re.compile(r"fetch|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\s*\(|\.src\s*=|location\s*=|location\.(href|assign|replace)|localStorage|sessionStorage|cookie", re.I)
+
 OWNER_TODO = re.compile(r"<!--\s*TODO owner:(.*?)-->", re.S)
 SKIP_DIRS = {".git", "build", "node_modules"}
 
@@ -42,6 +51,8 @@ class Page(HTMLParser):
         self.stack, self.ids, self.links, self.errors = [], [], [], []
         self.in_style = False
         self.css = []
+        self.in_script = False
+        self.scripts = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -51,7 +62,10 @@ class Page(HTMLParser):
             self.in_style = True
         if "id" in a:
             self.ids.append(a["id"])
-        if tag in ("script", "iframe", "object", "embed", "form", "base"):
+        if tag == "script":
+            self.in_script = True
+            self.scripts.append(["", self.getpos()[0], bool(attrs)])
+        if tag in ("iframe", "object", "embed", "form", "base"):
             self.errors.append(f"line {self.getpos()[0]}: <{tag}> is not allowed")
         for attr in ("src", "srcset", "data", "poster", "action"):
             if attr in a and not (attr == "src" and tag == "img" and a[attr].startswith("data:image/")):
@@ -69,6 +83,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "style":
             self.in_style = False
+        if tag == "script":
+            self.in_script = False
         if tag in VOID:
             return
         while self.stack and self.stack[-1][0] != tag and self.stack[-1][0] in OPTIONAL_END:
@@ -81,6 +97,8 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_style:
             self.css.append(data)
+        if self.in_script and self.scripts:
+            self.scripts[-1][0] += data
 
 
 def url_path(file: Path, root: Path) -> str:
@@ -144,8 +162,21 @@ def main(root: Path) -> int:
         for token in set(re.findall(r"[\w-]+", words.lower())):
             if hashlib.sha256(token.encode()).hexdigest()[:16] in OLD_DETAIL_HASHES:
                 problems.append(f"{where}: an old personal detail is back ({token!r})")
-        if CSP not in text:
-            problems.append(f"{where}: missing the Content-Security-Policy meta tag")
+        csp = CSP
+        if p.scripts:
+            if where.as_posix() not in SCRIPT_PAGES:
+                problems.append(f"{where}: <script> is not allowed (only in {', '.join(sorted(SCRIPT_PAGES))})")
+            elif len(p.scripts) > 1 or p.scripts[0][2]:
+                problems.append(f"{where}: only one inline <script> without attributes is allowed")
+            else:
+                body, line, _ = p.scripts[0]
+                digest = base64.b64encode(hashlib.sha256(body.encode("utf-8")).digest()).decode()
+                csp = CSP[:-2] + f"; script-src 'sha256-{digest}'\">"
+                bad = NETWORK_CALLS.search(body)
+                if bad:
+                    problems.append(f"{where}:{line}: the script may not use {bad.group(0)!r}")
+        if csp not in text:
+            problems.append(f"{where}: missing the Content-Security-Policy meta tag, expected {csp}")
         canon = re.search(r'<link rel="canonical" href="([^"]*)"', text)
         if canon and not canon.group(1).startswith(f"https://{DOMAIN}/"):
             problems.append(f"{where}: canonical {canon.group(1)} is not on {DOMAIN}")

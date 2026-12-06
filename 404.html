@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; script-src 'sha256-p6BL+rNrI5l2iStbhtIY9nxGnkwl+O8oVttcbaAiTR8='">
+<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Page not found &middot; HostProof</title>
@@ -19,6 +20,7 @@
     --accent: #0b6e6e;
     --rule: #d9dde4;
     --panel: #eef4f3;
+    --accent-fg: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -28,6 +30,7 @@
       --accent: #3fb8af;
       --rule: #2d3440;
       --panel: #1a2224;
+      --accent-fg: #0c1f1e;
     }
   }
   html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
@@ -61,9 +64,19 @@
   nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: none; }
   footer { color: var(--muted); padding-top: 2rem; padding-bottom: 3rem; border-top: 1px solid var(--rule); margin-top: 2.5rem; }
   footer p { margin: 0 0 0.5rem; }
+  .invite-code { background: var(--panel); border-radius: 0.75rem; padding: 1rem 1.25rem; margin: 1.5rem 0; }
+  .invite-code .meta { font-size: 0.95rem; }
+  .code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(1.75rem, 8vw, 2.6rem); font-weight: 700; letter-spacing: 0.12em; margin: 0.25rem 0 0.75rem; user-select: all; -webkit-user-select: all; overflow-wrap: anywhere; }
+  .copy { font: inherit; font-weight: 600; color: var(--accent-fg); background: var(--accent); border: 0; border-radius: 999px; min-height: 2.75rem; padding: 0.55rem 1.3rem; cursor: pointer; }
+  .copy:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0; }
+  a.copy { display: inline-flex; align-items: center; text-decoration: none; background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+  .copied { min-height: 1.6em; margin: 0.5rem 0 0; }
+  .store { display: inline-flex; align-items: center; min-height: 3rem; padding: 0.7rem 1.4rem; border-radius: 999px; font-weight: 600; border: 1.5px solid var(--rule); }
 </style>
 </head>
 <body>
+<div id="notfound">
 <header>
   <h1>Page not found</h1>
   <nav aria-label="Site"><a href="/">HostProof</a> <a href="/#support">Support</a> <a href="/privacy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a></nav>
@@ -82,5 +95,98 @@
 <footer>
   <p>HostProof by Dmavens LLC &middot; <a href="mailto:support@dmavens.com">support@dmavens.com</a></p>
 </footer>
+</div>
+
+<div id="invite" hidden>
+<header>
+  <h1 id="inv-title">You’re invited to HostProof</h1>
+  <nav aria-label="Site"><a href="/">HostProof</a> <a id="inv-privacy" href="/privacy.html">Privacy Policy</a> <a id="inv-terms" href="/terms.html">Terms of Use</a></nav>
+</header>
+
+<main>
+  <div class="invite-code" id="inv-code-box" hidden>
+    <p class="meta" id="inv-label">Invitation code</p>
+    <p class="code" id="inv-code" dir="ltr" translate="no"></p>
+    <p class="actions"><button type="button" class="copy" id="inv-copy">Copy code</button> <a class="copy" id="inv-app">Open in HostProof</a></p>
+    <p class="copied meta" id="inv-copied" role="status" aria-live="polite"></p>
+  </div>
+  <p id="inv-none" hidden>This link has no invitation code. Ask the person who invited you to send the link again.</p>
+  <p id="inv-bad" hidden>The code in this link is not complete. Ask the person who invited you to send the link again.</p>
+  <p id="inv-open">Open this link on the iPhone or iPad that has HostProof, or open HostProof and enter the code under “I have an invitation”.</p>
+  <p id="inv-expiry">An invitation works once and expires 7 days after it is sent.</p>
+  <h2 id="inv-get">Don’t have HostProof yet?</h2>
+  <p><span class="store" role="note" id="inv-store">Coming soon to the App Store</span></p>
+  <p><span id="inv-help">Need help? Email </span><a href="mailto:support@dmavens.com">support@dmavens.com</a></p>
+</main>
+
+<footer>
+  <p>HostProof &middot; Dmavens LLC</p>
+</footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  // Shows the invitation view for /invite/ and /invite/<code>. Runs only in this page:
+  // it sends nothing anywhere (the page's CSP allows no connections) and stores nothing.
+  var m = /^\/invite(?:\/([^\/]*))?\/?$/.exec(location.pathname);
+  if (!m) return;
+  var T = {"en":{"app":"Open in HostProof","h1":"You’re invited to HostProof","label":"Invitation code","copy":"Copy code","copied":"Code copied.","copyFail":"Select the code above to copy it.","open":"Open this link on the iPhone or iPad that has HostProof, or open HostProof and enter the code under “I have an invitation”.","expiry":"An invitation works once and expires 7 days after it is sent.","none":"This link has no invitation code. Ask the person who invited you to send the link again.","bad":"The code in this link is not complete. Ask the person who invited you to send the link again.","get":"Don’t have HostProof yet?","store":"Coming soon to the App Store","help":"Need help? Email ","privacy":"Privacy Policy","terms":"Terms of Use","title":"Your HostProof invitation"},"es":{"app":"Abrir en HostProof","h1":"Te han invitado a HostProof","label":"Código de invitación","copy":"Copiar código","copied":"Código copiado.","copyFail":"Selecciona el código de arriba para copiarlo.","open":"Abre este enlace en el iPhone o iPad que tiene HostProof, o abre HostProof e introduce el código en «Tengo una invitación».","expiry":"Una invitación sirve una sola vez y caduca 7 días después de enviarse.","none":"Este enlace no contiene ningún código de invitación. Pide a quien te invitó que vuelva a enviarte el enlace.","bad":"El código de este enlace está incompleto. Pide a quien te invitó que vuelva a enviarte el enlace.","get":"¿Aún no tienes HostProof?","store":"Próximamente en el App Store","help":"¿Necesitas ayuda? Escribe a ","privacy":"Política de privacidad","terms":"Términos de uso","title":"Tu invitación a HostProof"},"pt-br":{"app":"Abrir no HostProof","h1":"Você recebeu um convite para o HostProof","label":"Código do convite","copy":"Copiar código","copied":"Código copiado.","copyFail":"Selecione o código acima para copiá-lo.","open":"Abra este link no iPhone ou iPad que tem o HostProof, ou abra o HostProof e digite o código em “Tenho um convite”.","expiry":"Um convite vale uma única vez e expira 7 dias depois de enviado.","none":"Este link não tem código de convite. Peça a quem convidou você que envie o link de novo.","bad":"O código deste link está incompleto. Peça a quem convidou você que envie o link de novo.","get":"Ainda não tem o HostProof?","store":"Em breve na App Store","help":"Precisa de ajuda? Escreva para ","privacy":"Política de Privacidade","terms":"Termos de Uso","title":"Seu convite para o HostProof"},"pl":{"app":"Otwórz w HostProof","h1":"Masz zaproszenie do HostProof","label":"Kod zaproszenia","copy":"Kopiuj kod","copied":"Kod skopiowany.","copyFail":"Zaznacz kod powyżej, aby go skopiować.","open":"Otwórz ten link na iPhonie lub iPadzie, na którym jest HostProof, albo otwórz HostProof i wpisz kod w sekcji „Mam zaproszenie”.","expiry":"Zaproszenie działa jednokrotnie i wygasa 7 dni po wysłaniu.","none":"Ten link nie zawiera kodu zaproszenia. Poproś osobę, która Cię zaprosiła, o ponowne wysłanie linku.","bad":"Kod w tym linku jest niekompletny. Poproś osobę, która Cię zaprosiła, o ponowne wysłanie linku.","get":"Nie masz jeszcze HostProof?","store":"Wkrótce w App Store","help":"Potrzebujesz pomocy? Napisz na adres ","privacy":"Polityka prywatności","terms":"Warunki użytkowania","title":"Twoje zaproszenie do HostProof"},"uk":{"app":"Відкрити в HostProof","h1":"Вас запросили до HostProof","label":"Код запрошення","copy":"Скопіювати код","copied":"Код скопійовано.","copyFail":"Виділіть код вище, щоб скопіювати його.","open":"Відкрийте це посилання на iPhone або iPad, де встановлено HostProof, або відкрийте HostProof і введіть код у розділі «У мене є запрошення».","expiry":"Запрошення діє один раз і спливає через 7 днів після надсилання.","none":"У цьому посиланні немає коду запрошення. Попросіть людину, яка вас запросила, надіслати посилання ще раз.","bad":"Код у цьому посиланні неповний. Попросіть людину, яка вас запросила, надіслати посилання ще раз.","get":"Ще не маєте HostProof?","store":"Незабаром в App Store","help":"Потрібна допомога? Напишіть на ","privacy":"Політика конфіденційності","terms":"Умови користування","title":"Ваше запрошення до HostProof"},"ru":{"app":"Открыть в HostProof","h1":"Вас пригласили в HostProof","label":"Код приглашения","copy":"Скопировать код","copied":"Код скопирован.","copyFail":"Выделите код выше, чтобы скопировать его.","open":"Откройте эту ссылку на iPhone или iPad, где установлен HostProof, или откройте HostProof и введите код в разделе «У меня есть приглашение».","expiry":"Приглашение действует один раз и истекает через 7 дней после отправки.","none":"В этой ссылке нет кода приглашения. Попросите пригласившего вас человека отправить ссылку еще раз.","bad":"Код в этой ссылке неполный. Попросите пригласившего вас человека отправить ссылку еще раз.","get":"Еще нет HostProof?","store":"Скоро в App Store","help":"Нужна помощь? Напишите на ","privacy":"Политика конфиденциальности","terms":"Условия использования","title":"Ваше приглашение в HostProof"},"it":{"app":"Apri in HostProof","h1":"Hai un invito per HostProof","label":"Codice di invito","copy":"Copia codice","copied":"Codice copiato.","copyFail":"Seleziona il codice qui sopra per copiarlo.","open":"Apri questo link sull’iPhone o iPad su cui c’è HostProof, oppure apri HostProof e inserisci il codice in «Ho un invito».","expiry":"Un invito vale una sola volta e scade 7 giorni dopo l’invio.","none":"Questo link non contiene un codice di invito. Chiedi a chi ti ha invitato di inviarti di nuovo il link.","bad":"Il codice in questo link è incompleto. Chiedi a chi ti ha invitato di inviarti di nuovo il link.","get":"Non hai ancora HostProof?","store":"Presto su App Store","help":"Serve aiuto? Scrivi a ","privacy":"Informativa sulla privacy","terms":"Condizioni d’uso","title":"Il tuo invito a HostProof"},"de":{"app":"In HostProof öffnen","h1":"Du bist zu HostProof eingeladen","label":"Einladungscode","copy":"Code kopieren","copied":"Code kopiert.","copyFail":"Markiere den Code oben, um ihn zu kopieren.","open":"Öffne diesen Link auf dem iPhone oder iPad, auf dem HostProof installiert ist, oder öffne HostProof und gib den Code unter „Ich habe eine Einladung“ ein.","expiry":"Eine Einladung gilt einmal und läuft 7 Tage nach dem Versand ab.","none":"Dieser Link enthält keinen Einladungscode. Bitte die Person, die dich eingeladen hat, den Link noch einmal zu senden.","bad":"Der Code in diesem Link ist unvollständig. Bitte die Person, die dich eingeladen hat, den Link noch einmal zu senden.","get":"Du hast HostProof noch nicht?","store":"Bald im App Store","help":"Brauchst du Hilfe? Schreib an ","privacy":"Datenschutzrichtlinie","terms":"Nutzungsbedingungen","title":"Deine Einladung zu HostProof"},"fr":{"app":"Ouvrir dans HostProof","h1":"Vous avez une invitation pour HostProof","label":"Code d’invitation","copy":"Copier le code","copied":"Code copié.","copyFail":"Sélectionnez le code ci-dessus pour le copier.","open":"Ouvrez ce lien sur l’iPhone ou l’iPad où HostProof est installé, ou ouvrez HostProof et saisissez le code sous « J’ai une invitation ».","expiry":"Une invitation ne sert qu’une fois et expire 7 jours après son envoi.","none":"Ce lien ne contient pas de code d’invitation. Demandez à la personne qui vous a invité de vous renvoyer le lien.","bad":"Le code de ce lien est incomplet. Demandez à la personne qui vous a invité de vous renvoyer le lien.","get":"Vous n’avez pas encore HostProof ?","store":"Bientôt sur l’App Store","help":"Besoin d’aide ? Écrivez à ","privacy":"Politique de confidentialité","terms":"Conditions d’utilisation","title":"Votre invitation à HostProof"},"ar":{"app":"فتح في HostProof","h1":"لديك دعوة إلى HostProof","label":"رمز الدعوة","copy":"نسخ الرمز","copied":"تم نسخ الرمز.","copyFail":"حدّد الرمز أعلاه لنسخه.","open":"افتح هذا الرابط على جهاز iPhone أو iPad المثبّت عليه HostProof، أو افتح HostProof وأدخل الرمز ضمن «لديّ دعوة».","expiry":"تصلح الدعوة مرة واحدة، وتنتهي صلاحيتها بعد 7 أيام من إرسالها.","none":"لا يحتوي هذا الرابط على رمز دعوة. اطلب من الشخص الذي دعاك أن يرسل الرابط مرة أخرى.","bad":"الرمز في هذا الرابط غير مكتمل. اطلب من الشخص الذي دعاك أن يرسل الرابط مرة أخرى.","get":"ليس لديك HostProof بعد؟","store":"قريبًا على App Store","help":"هل تحتاج إلى مساعدة؟ راسلنا على ","privacy":"سياسة الخصوصية","terms":"شروط الاستخدام","title":"دعوتك إلى HostProof"}};
+  var tags = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+  var lang = "en";
+  for (var i = 0; i < tags.length; i++) {
+    var primary = String(tags[i]).toLowerCase().split("-")[0];
+    if (primary === "pt") { lang = "pt-br"; break; }
+    if (primary === "en" || T.hasOwnProperty(primary)) { lang = primary; break; }
+  }
+  var s = T[lang];
+  var raw = m[1] || "";
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  // The same normalization as the app: upper case, no spaces, hyphens or direction marks,
+  // O is 0, I and L are 1.
+  var code = raw.toUpperCase().replace(/[\s\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069-]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+  var valid = /^[0-9A-HJKMNP-TV-Z]{10}$/.test(code);
+  function el(id) { return document.getElementById(id); }
+  function put(id, value) { el(id).textContent = value; }
+  var root = document.documentElement;
+  root.lang = lang === "pt-br" ? "pt-BR" : lang;
+  root.dir = lang === "ar" ? "rtl" : "ltr";
+  document.title = s.title;
+  if (el("notfound")) el("notfound").hidden = true;
+  el("invite").hidden = false;
+  var folder = lang === "en" ? "/" : "/" + lang + "/";
+  el("inv-privacy").href = folder + "privacy.html";
+  el("inv-terms").href = folder + "terms.html";
+  ["title:h1", "privacy:privacy", "terms:terms", "label:label", "copy:copy", "open:open",
+   "expiry:expiry", "app:app", "none:none", "bad:bad", "get:get", "store:store", "help:help"].forEach(function (pair) {
+    var p = pair.split(":");
+    put("inv-" + p[0], s[p[1]]);
+  });
+  if (valid) {
+    put("inv-code", code);
+    el("inv-code-box").hidden = false;
+    // The app's own scheme, for when iOS shows this page instead of opening the app.
+    el("inv-app").href = "hostproof://invite/" + code;
+  } else {
+    el(raw ? "inv-bad" : "inv-none").hidden = false;
+  }
+  el("inv-copy").addEventListener("click", function () {
+    function done(ok) {
+      put("inv-copied", ok ? s.copied : s.copyFail);
+      if (!ok) {
+        var range = document.createRange();
+        range.selectNodeContents(el("inv-code"));
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(function () { done(true); }, function () { done(false); });
+    } else {
+      done(false);
+    }
+  });
+})();
+</script>
 </body>
 </html>
